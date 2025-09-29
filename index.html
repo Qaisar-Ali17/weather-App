@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>WeatherCast — Simple Weather App</title>
+   <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app" id="app">
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="logo">WC</div>
+                <div>
+                    <div class="title">WeatherCast</div>
+                    <div style="font-size:12px; color:var(--muted)">Works for all cities worldwide</div>
+                </div>
+            </div>
+
+            <form id="searchForm" class="search" onsubmit="return false;">
+                <input id="cityInput" type="search" placeholder="Enter city (e.g. Lahore, New York, Tokyo)"
+                    aria-label="City" />
+                <button id="searchBtn" type="submit">Search</button>
+            </form>
+
+            <div class="meta">
+                <p>Example cities: Karachi, Lahore, London, New York, Tokyo, Sydney</p>
+                <div class="theme-toggle">
+                    <label for="themeSwitch" aria-label="Toggle light/dark theme">Toggle theme</label>
+                    <input id="themeSwitch" type="checkbox" aria-label="Theme switch" />
+                </div>
+                <p style="margin-top:8px; font-size:13px">From skies across the globe with OpenWeatherMap. Your theme
+                    stays with you, rain or shine. <span id="apiStatus"></span></p>
+                <p id="errorMsg" class="error"></p>
+            </div>
+        </aside>
+
+        <main class="main">
+            <section class="current" id="currentSection">
+                <div class="icon-wrap">
+                    <svg id="weatherIcon" width="120" height="120" viewBox="0 0 64 64"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <g id="iconGroup">
+                            <circle cx="32" cy="20" r="10" fill="#fbbf24" class="sun" />
+                            <g id="cloud" transform="translate(8,26)">
+                                <ellipse cx="24" cy="10" rx="18" ry="10" fill="#e6eefc" />
+                                <ellipse cx="8" cy="14" rx="8" ry="6" fill="#e6eefc" />
+                            </g>
+                        </g>
+                    </svg>
+                </div>
+
+                <div>
+                    <div style="display:flex; gap:12px; align-items:end">
+                        <div class="temp" id="temp">--°C</div>
+                        <div style="font-size:14px; color:var(--muted)" id="location">—</div>
+                    </div>
+                    <div class="desc" id="description">—</div>
+                    <div class="details" id="details">Humidity: — | Wind: —</div>
+                </div>
+            </section>
+
+            <section class="forecast" id="forecast"></section>
+
+            <footer>Every weather tells a story-listen, feel and move forward..</footer>
+        </main>
+    </div>
+<script src="index.js"></script>
+</body>
+
+</html>
